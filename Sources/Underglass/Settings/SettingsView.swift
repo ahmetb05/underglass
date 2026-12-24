@@ -38,12 +38,23 @@ struct SettingsView: View {
             } footer: {
                 footnote("Updating less often saves energy. In Low Power Mode, Underglass updates half as often.")
             }
+
+            Section {
+                // Opens in the browser: the app itself has no network access to look for updates with.
+                LabeledContent("Version \(Self.version)") {
+                    Link("Check for updates", destination: Self.releases)
+                }
+            }
         }
         .formStyle(.grouped)
         .scrollDisabled(true)
         .frame(width: 420)
         .fixedSize(horizontal: false, vertical: true)
     }
+
+    private static let version =
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "unknown"
+    private static let releases = URL(string: "https://github.com/ahmetb05/underglass/releases/latest")!
 
     private func footnote(_ text: String) -> some View {
         Text(text)

@@ -26,12 +26,24 @@ Needs macOS 14 or later and a Mac with Apple silicon.
 2. Open it. macOS stops it the first time, because Underglass is not notarized by Apple yet.
 3. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. This is needed only once.
 
-If you would rather not, build it yourself: with Apple's Command Line Tools installed, `./install.sh` builds Underglass,
-puts it in Applications and starts it.
+If you would rather not, build it yourself: with Swift 6.2 or later (Xcode 26 or its Command Line Tools), `./install.sh`
+builds Underglass, puts it in Applications and starts it.
+
+**Not in the menu bar?** On macOS 26 and later, check that Underglass is on in System Settings → Menu Bar. On a Mac with
+a notch, a full menu bar can hide it; ⌥Space still opens the panel.
+
+**Updates:** Underglass has no network access, so it does not look for them itself. Settings has a link to the latest
+version.
+
+**Uninstall:** quit Underglass and move it to the Trash. Its settings are in
+`~/Library/Containers/io.github.ahmetb05.underglass`.
+
+So far it has been used on one Mac, an M5 MacBook Air with macOS 27. If something looks wrong on yours, please
+[open an issue](https://github.com/ahmetb05/underglass/issues).
 
 ## Use
 
-| | |
+| Do this | To |
 | --- | --- |
 | Click the menu bar item, or ⌥Space | Open the panel |
 | Arrow keys, Return | Move, open a metric |
@@ -58,7 +70,7 @@ the app lists, live watts and temperatures.
 - Panel open: every 2 seconds. Per-app usage only while a list is showing.
 - Display asleep: nothing runs. Low Power Mode: half as often.
 
-With the panel closed it used about 0.5% of one core on an M5 MacBook Air.
+With the panel closed it used 0.3 to 0.6% of one core on an M5 MacBook Air.
 
 ## Code
 
@@ -70,7 +82,7 @@ With the panel closed it used about 0.5% of one core on an M5 MacBook Air.
 | `Panel` | The panel: one sheet of glass with every metric (`Overview`) or one of them (`MetricDetail`) |
 | `Settings` | The settings window and what it stores |
 
-`./build.sh` builds `build/Underglass.app`. Private interfaces are kept to `HardwareSensors.swift` (watts, temperatures)
+`./build.sh` builds `build/Underglass.app` and a zip of it. Private interfaces are kept to `HardwareSensors.swift` (watts, temperatures)
 and `BackdropBlur` in `Glass.swift`; without them the readings disappear and the glass falls back to a system material.
 
 ## License

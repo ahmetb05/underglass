@@ -67,7 +67,7 @@ final class ShortcutListener: ObservableObject {
     private let action: () -> Void
     private var registration: EventHotKeyRef?
     private var handler: EventHandlerRef?
-    private static let signature: OSType = 0x44524C49 // "DRLI"
+    private static let signature: OSType = 0x55474C53 // "UGLS"
 
     init(action: @escaping () -> Void) {
         self.action = action
