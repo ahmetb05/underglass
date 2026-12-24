@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Underglass runs in a sandbox: no network, no files, no camera, no other app's data. -->
+    <key>com.apple.security.app-sandbox</key>
+    <true/>
+    <!-- Exception 1: ask the hardware controller how many watts the Mac is using. -->
+    <key>com.apple.security.temporary-exception.iokit-user-client-class</key>
+    <array>
+        <string>AppleSMCClient</string>
+    </array>
+    <!-- Exception 2: see how much processor time and memory each app uses, for the lists in the panel. -->
+    <key>com.apple.security.temporary-exception.sbpl</key>
+    <array>
+        <string>(allow process-info*)</string>
+    </array>
+</dict>
+</plist>
