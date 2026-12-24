@@ -18,10 +18,10 @@ struct MetricDetail: View {
             facts
             if metric.listsApps { apps }
         }
-        .font(.system(size: 12))
+        .font(.system(size: 13))
         .monospacedDigit()
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(18)
+        .padding(19)
     }
 
     /// Leads back to the overview.
@@ -29,12 +29,12 @@ struct MetricDetail: View {
         Button { selection.toggle(metric) } label: {
             HStack(spacing: 8) {
                 Image(systemName: "chevron.left")
-                    .font(.system(size: 11, weight: .semibold))
-                    .frame(width: 24, height: 24)
+                    .font(.system(size: 12, weight: .semibold))
+                    .frame(width: 26, height: 26)
                     .background(.primary.opacity(selection.highlighted == .metric(metric) ? 0.16 : 0.08), in: Circle())
-                Text(metric.title).font(.system(size: 13))
+                Text(metric.title).font(.system(size: 14))
                 Spacer()
-                BigNumber(text: metrics.value(of: metric), size: 20)
+                BigNumber(text: metrics.value(of: metric), size: 22)
             }
             .contentShape(Rectangle())
         }
@@ -49,17 +49,18 @@ struct MetricDetail: View {
         switch metric {
         case .cpu, .gpu:
             let ceiling = metrics.shareCeiling(of: metric)
-            graph(HistoryBars(history: metrics.history(of: metric), ceiling: ceiling, tint: metric.color), top: Format.percent(ceiling))
+            graph(HistoryBars(history: metrics.history(of: metric), ceiling: ceiling, tint: metric.color), peak: Format.percent(metrics.history(of: metric).peak))
         case .network:
             // Received goes up from the middle, sent goes down.
             graph(VStack(spacing: 1) {
                 HistoryBars(history: metrics.history(of: .network), ceiling: metrics.networkCeiling, tint: metric.color)
                 HistoryBars(history: metrics.uploadHistory, ceiling: metrics.networkCeiling, tint: Metric.gpu.color)
                     .scaleEffect(y: -1)
-            }, top: Format.rate(metrics.networkCeiling))
+            }, peak: Format.rate(metrics.networkPeak))
         case .battery:
-            let ceiling = max(10, (metrics.history(of: .battery).peak / 10).rounded(.up) * 10)
-            graph(HistoryBars(history: metrics.history(of: .battery), ceiling: ceiling, tint: metric.color), top: Format.watts(ceiling))
+            let peak = metrics.history(of: .battery).peak
+            let ceiling = max(10, (peak / 10).rounded(.up) * 10)
+            graph(HistoryBars(history: metrics.history(of: .battery), ceiling: ceiling, tint: metric.color), peak: Format.watts(peak))
         case .memory:
             let memory = readings.memory
             let installed = Double(max(1, memory.installed))
@@ -72,18 +73,21 @@ struct MetricDetail: View {
         }
     }
 
-    /// - Parameter top: what the upper edge stands for.
-    private func graph(_ content: some View, top: String) -> some View {
-        VStack(alignment: .trailing, spacing: 2) {
-            Text(top).font(.system(size: 11)).foregroundStyle(.note)
+    /// - Parameter peak: the highest value in the graph.
+    private func graph(_ content: some View, peak: String) -> some View {
+        VStack(spacing: 5) {
+            HStack {
+                Text("Last \(Int(History.span / 60)) minutes")
+                Spacer()
+                Text("Peak \(peak)")
+            }
+            .font(.system(size: 12))
+            .foregroundStyle(.note)
             content
-                .frame(height: 52)
-                .overlay(alignment: .top) { gridLine }
-                .overlay(alignment: .bottom) { gridLine }
+                .frame(height: 56)
+                .overlay(alignment: .bottom) { Rectangle().fill(.primary.opacity(0.1)).frame(height: 0.5) }
         }
     }
-
-    private var gridLine: some View { Rectangle().fill(.primary.opacity(0.1)).frame(height: 0.5) }
 
     @ViewBuilder
     private var facts: some View {
@@ -119,7 +123,7 @@ struct MetricDetail: View {
 
     private func footnote(_ text: String) -> some View {
         Text(text)
-            .font(.system(size: 11))
+            .font(.system(size: 12))
             .foregroundStyle(.note)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -158,7 +162,7 @@ struct MetricDetail: View {
                     Text(index == 0 ? "Measuring…" : " ")
                         .foregroundStyle(.note)
                         .padding(.horizontal, 6)
-                        .frame(maxWidth: .infinity, minHeight: 26, alignment: .leading)
+                        .frame(maxWidth: .infinity, minHeight: 28, alignment: .leading)
                 }
             }
         }
@@ -170,13 +174,13 @@ struct MetricDetail: View {
     @ViewBuilder
     private func appRow(_ app: AppUsage) -> some View {
         let content = HStack(spacing: 8) {
-            AppIcon(pid: app.pid).frame(width: 16, height: 16)
+            AppIcon(pid: app.pid).frame(width: 17, height: 17)
             Text(app.name).lineLimit(1)
             Spacer()
             Text(metric == .cpu ? Format.finePercent(app.cpu) : Format.memory(app.memory)).foregroundStyle(.note)
         }
         .padding(.horizontal, 6)
-        .frame(height: 26)
+        .frame(height: 28)
         .contentShape(Rectangle())
 
         if let pid = app.pid {

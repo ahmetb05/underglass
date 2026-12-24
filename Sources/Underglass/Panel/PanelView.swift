@@ -10,8 +10,8 @@ struct PanelView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var highlight
 
-    static let width: CGFloat = 256
-    static let maximumHeight: CGFloat = 440
+    static let width: CGFloat = 278
+    static let maximumHeight: CGFloat = 480
     /// Room around the glass for its shadow.
     static let margin: CGFloat = 44
 

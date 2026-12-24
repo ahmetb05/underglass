@@ -35,7 +35,7 @@ struct CoreBars: View {
     let tint: Color
 
     private static let widest: CGFloat = 100
-    private static let height: CGFloat = 24
+    private static let height: CGFloat = 26
 
     /// Bars get thinner on Macs with so many cores that they would not fit.
     private var barWidth: CGFloat { min(6, Self.widest / CGFloat(max(1, loads.count)) * 0.75) }

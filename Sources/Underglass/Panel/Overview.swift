@@ -24,8 +24,8 @@ struct Overview: View {
     private func section(_ metric: Metric) -> some View {
         Button { selection.toggle(metric) } label: {
             content(of: metric)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 10)
+                .padding(.horizontal, 13)
+                .padding(.vertical, 11)
                 .frame(maxWidth: .infinity)
                 .contentShape(Rectangle())
         }
@@ -38,12 +38,12 @@ struct Overview: View {
     private var settings: some View {
         Button(action: onOpenSettings) {
             HStack {
-                Text("Settings…").font(.system(size: 13))
+                Text("Settings…").font(.system(size: 14))
                 Spacer()
                 note("⌘,")
             }
-            .padding(.horizontal, 12)
-            .frame(height: 32)
+            .padding(.horizontal, 13)
+            .frame(height: 35)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -77,13 +77,13 @@ struct Overview: View {
     private var processor: some View {
         VStack(spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 7) {
-                Text(Metric.cpu.title).font(.system(size: 13))
+                Text(Metric.cpu.title).font(.system(size: 14))
                 metrics.caption(for: .cpu).map(note)
                 Spacer(minLength: 0)
-                BigNumber(text: metrics.value(of: .cpu), size: 26)
+                BigNumber(text: metrics.value(of: .cpu), size: 28)
             }
             HStack(alignment: .bottom, spacing: 12) {
-                graph(of: .cpu).frame(height: 34)
+                graph(of: .cpu).frame(height: 37)
                 if let cores = metrics.readings.cores { CoreBars(loads: cores, tint: Metric.cpu.color) }
             }
         }
@@ -102,7 +102,7 @@ struct Overview: View {
             Spacer(minLength: 0)
             Text(Format.rate(bytesPerSecond)).monospacedDigit().foregroundStyle(.note).minimumScaleFactor(0.75)
         }
-        .font(.system(size: 13))
+        .font(.system(size: 14))
         .lineLimit(1)
     }
 
@@ -110,11 +110,11 @@ struct Overview: View {
     private func compact(_ metric: Metric, @ViewBuilder chart: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(metric.title).font(.system(size: 13))
+                Text(metric.title).font(.system(size: 14))
                 Spacer(minLength: 0)
-                BigNumber(text: metrics.value(of: metric), size: 15)
+                BigNumber(text: metrics.value(of: metric), size: 16)
             }
-            chart().frame(height: 25)
+            chart().frame(height: 27)
         }
     }
 
@@ -124,7 +124,7 @@ struct Overview: View {
 
     private func note(_ text: String) -> some View {
         Text(text)
-            .font(.system(size: 11))
+            .font(.system(size: 12))
             .monospacedDigit()
             .foregroundStyle(.note)
             .lineLimit(1)
@@ -166,7 +166,9 @@ extension MetricsStore {
     }
 
     /// Quiet traffic should look quiet, so the graph never zooms in further than this.
-    var networkCeiling: Double { max(100_000, history(of: .network).peak, uploadHistory.peak) * 1.1 }
+    var networkCeiling: Double { max(100_000, networkPeak) * 1.1 }
+
+    var networkPeak: Double { max(history(of: .network).peak, uploadHistory.peak) }
 
     func topApps(for metric: Metric) -> [AppUsage] {
         let apps = readings.apps ?? []

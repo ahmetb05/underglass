@@ -5,7 +5,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="Resources/Pictures/dark.png">
-    <img src="Resources/Pictures/light.png" width="640" alt="The Underglass panel, with CPU, memory, GPU, network, battery and disk">
+    <img src="Resources/Pictures/light.png" width="680" alt="The Underglass panel, with CPU, memory, GPU, network, battery and disk">
   </picture>
 </p>
 
